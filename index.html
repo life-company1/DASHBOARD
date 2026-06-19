@@ -1,261 +1,4 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>لوحة التحكم الإدارية المركزية الشاملة</title>
-    <link rel="icon" type="image/png" href="kh1 .jpeg" sizes="32x32" />
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-<style>
-        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
-        
-        * { 
-            box-sizing: border-box; 
-            margin: 0; 
-            padding: 0; 
-        }
-        
-        body { 
-            font-family: 'Cairo', sans-serif; 
-            background-color: #0f172a; 
-            color: #f8fafc;
-            padding: 10px; /* حواف متناسقة للموبايل */
-            overflow-x: hidden;
-            -webkit-text-size-adjust: 100%;
-            touch-action: manipulation; /* تحسين استجابة اللمس على الموبايل */
-        }
-        
-        .admin-header { 
-            text-align: center; 
-            margin-bottom: 12px; 
-            background: #1e293b; 
-            padding: 12px 8px; 
-            border-radius: 8px; 
-            border: 1px solid #334155;
-        }
-        .admin-header h1 {
-            font-size: 16px; 
-            color: #38bdf8;
-            font-weight: 700;
-        }
-        .admin-header p {
-            font-size: 11px;
-            color: #94a3b8;
-            margin-top: 2px;
-        }
-        
-        /* شريط التبويبات قابل للسحب لليمين واليسار بسلاسة على الموبايل */
-        .tabs-menu { 
-            display: flex; 
-            gap: 6px; 
-            margin-bottom: 12px; 
-            justify-content: flex-start; 
-            overflow-x: auto; 
-            padding-bottom: 8px;
-            -webkit-overflow-scrolling: touch;
-            scrollbar-width: none; /* إخفاء شريط التمرير الافتراضي في فيرفوكس */
-        }
-        .tabs-menu::-webkit-scrollbar {
-            display: none; /* إخفاء شريط التمرير في كروم وسفاري لمظهر أنيق */
-        }
-        
-        .tab-btn { 
-            padding: 8px 12px; 
-            border: 1px solid #334155; 
-            background: #1e293b; 
-            color: #cbd5e1;
-            border-radius: 6px; 
-            cursor: pointer; 
-            font-family: 'Cairo'; 
-            font-weight: 600; 
-            font-size: 12px; 
-            white-space: nowrap; 
-            flex-shrink: 0; /* يمنع انكماش الأزرار داخل الشريط */
-        }
-        
-        .tab-btn.active { 
-            background: #38bdf8; 
-            color: #0f172a; 
-            border-color: #38bdf8; 
-        }
-        
-        .tab-content { 
-            display: none; 
-        }
-        
-        .tab-content.active { 
-            display: block; 
-        }
-        
-        .grid { 
-            display: flex;
-            flex-direction: column;
-            gap: 12px; 
-            width: 100%;
-        }
-        
-        .card { 
-            background: #1e293b; 
-            padding: 14px; 
-            border-radius: 8px; 
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2); 
-            border: 1px solid #334155; 
-            width: 100%;
-        }
-        
-        h2 { 
-            font-size: 13px; 
-            margin-bottom: 10px; 
-            color: #38bdf8; 
-            border-bottom: 2px solid #334155; 
-            padding-bottom: 4px; 
-            font-weight: 700; 
-        }
-        
-        .form-group { 
-            margin-bottom: 10px; 
-        }
-        
-        label { 
-            display: block; 
-            font-size: 11px; 
-            font-weight: 600; 
-            margin-bottom: 4px; 
-            color: #94a3b8; 
-        }
-        
-        /* تحسين حجم المدخلات لتكون مريحة للمس بالصابع */
-        input, select, textarea { 
-            width: 100%; 
-            padding: 10px; 
-            border: 1px solid #334155; 
-            background: #0f172a;
-            border-radius: 6px; 
-            font-family: 'Cairo'; 
-            font-size: 13px; 
-            color: #f8fafc; 
-            -webkit-appearance: none; /* إزالة المظهر الافتراضي للموبايل */
-            appearance: none;
-        }
-        input:focus, select:focus, textarea:focus {
-            border-color: #38bdf8;
-            outline: none;
-        }
-        
-        textarea { 
-            resize: vertical; 
-            height: 80px; 
-        }
-        
-        .btn { 
-            padding: 10px; 
-            border: none; 
-            border-radius: 6px; 
-            font-weight: 700; 
-            cursor: pointer; 
-            font-family: 'Cairo'; 
-            font-size: 13px; 
-            width: 100%; 
-        }
-        
-        .btn-add { 
-            background: #38bdf8; 
-            color: #0f172a; 
-        }
-        
-        .btn-delete { 
-            background: #ef4444; 
-            color: white; 
-            padding: 4px 8px; 
-            border: none; 
-            border-radius: 4px; 
-            font-family: 'Cairo'; 
-            font-size: 11px; 
-            font-weight: 600;
-            white-space: nowrap;
-        }
-        
-        .status-wrapper {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            width: 100%;
-        }
-        .status-box {
-            background: #0f172a;
-            padding: 10px;
-            border-radius: 6px;
-            border: 1px solid #334155;
-            text-align: center;
-        }
-        .status-container { 
-            display: flex; 
-            gap: 6px; 
-            justify-content: center; 
-            margin-top: 6px;
-        }
-        
-        .status-btn { 
-            flex: 1;
-            padding: 8px; 
-            border: none; 
-            border-radius: 4px; 
-            font-family: 'Cairo'; 
-            font-weight: bold; 
-            color: white; 
-            font-size: 12px;
-        }
-        .status-btn.on { background: #10b981; }
-        .status-btn.off { background: #ef4444; }
-        
-        /* حاوية الجدول تمنع خروج الجدول عن الشاشة وتسمح بالسحب الجانبي للجدول فقط */
-        .table-wrapper {
-            overflow-x: auto; 
-            background: #0f172a;
-            border-radius: 6px;
-            border: 1px solid #334155;
-            width: 100%;
-            -webkit-overflow-scrolling: touch;
-        }
-        table { 
-            width: 100%; 
-            border-collapse: collapse; 
-            font-size: 12px; 
-            text-align: center; 
-            min-width: 500px; 
-        }
-        
-        th, td { 
-            border-bottom: 1px solid #334155; 
-            padding: 10px 8px; 
-            word-break: break-word; 
-            white-space: normal;    
-        }
-        
-        th { 
-            background: #1e293b; 
-            color: #94a3b8; 
-            font-weight: 700;
-        }
-        td {
-            color: #cbd5e1;
-        }
-        
-        .no-data { 
-            color: #64748b; 
-            padding: 15px; 
-        }
-
-        /* تعديلات شاشات الكمبيوتر والشاشات الكبيرة */
+/* تعديلات شاشات الكمبيوتر والشاشات الكبيرة */
         @media (min-width: 950px) {
             body { padding: 20px; }
             .admin-header { padding: 18px; margin-bottom: 20px; }
@@ -274,31 +17,6 @@
             th, td { padding: 12px 10px; }
         }
     </style>
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
     
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
@@ -683,35 +401,46 @@
     </div>
 </div>
 
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
 <script>
+    // ⚙️ تم دمج إعدادات مشروعك الحقيقي هنا بنجاح
+    const firebaseConfig = {
+        apiKey: "AIzaSyBpDxW-UlQSFqYfnUCTSb4acEe7pp8dV_c",
+        authDomain: "marcazshabab.firebaseapp.com",
+        databaseURL: "https://marcazshabab-default-rtdb.firebaseio.com",
+        projectId: "marcazshabab",
+        storageBucket: "marcazshabab.firebasestorage.app",
+        messagingSenderId: "403954625189",
+        appId: "1:403954625189:web:b49405402e5fcdf1723b4c"
+    };
+
+    // تشغيل السيرفر
+    firebase.initializeApp(firebaseConfig);
+    const database = firebase.database();
+
     // نظام التنقل بين التبويبات
     function switchTab(tabId) {
         document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
         document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
         document.getElementById(tabId).classList.add('active');
-        event.currentTarget.classList.add('active');
+        if (event && event.currentTarget) {
+            event.currentTarget.classList.add('active');
+        }
     }
 
-    // القنوات الإذاعية للربط اللحظي بالشاشات الخارجية
-    const msgChannel = new BroadcastChannel('center_announcements_channel');
-    const stadiumChannel = new BroadcastChannel('stadium_channel');
-
-    // ==================== 1. إدارة الرسائل الجماعية ====================
-    let messages = JSON.parse(localStorage.getItem('center_messages')) || [];
-
-    function saveAndRenderMessages() {
-        localStorage.setItem('center_messages', JSON.stringify(messages));
-        msgChannel.postMessage({ type: 'REFRESH_MESSAGES', payload: messages });
-
+    // ==================== 1. إدارة الرسائل الجماعية عبر الإنترنت ====================
+    function renderMessages(messagesList) {
         const tbody = document.getElementById("dashMsgTableBody");
         tbody.innerHTML = "";
         
-        if (messages.length === 0) {
+        if (!messagesList || messagesList.length === 0) {
             tbody.innerHTML = `<tr><td colspan="5" class="no-data">لا توجد رسائل منشورة حالياً.</td></tr>`;
             return;
         }
 
-        messages.forEach((item, index) => {
+        messagesList.forEach((item, index) => {
             tbody.innerHTML += `
                 <tr>
                     <td>${index + 1}</td>
@@ -724,40 +453,46 @@
         });
     }
 
+    database.ref('center_messages').on('value', (snapshot) => {
+        const messages = snapshot.val() || [];
+        renderMessages(messages);
+    });
+
     document.getElementById("msgForm").addEventListener("submit", function(e) {
         e.preventDefault();
-        messages.push({
-            title: document.getElementById("msg_title").value,
-            date: document.getElementById("msg_date").value,
-            content: document.getElementById("msg_content").value
+        database.ref('center_messages').once('value').then((snapshot) => {
+            let messages = snapshot.val() || [];
+            messages.push({
+                title: document.getElementById("msg_title").value,
+                date: document.getElementById("msg_date").value,
+                content: document.getElementById("msg_content").value
+            });
+            database.ref('center_messages').set(messages);
         });
-        saveAndRenderMessages();
         this.reset();
     });
 
     window.deleteMsgItem = function(index) {
         if(confirm("هل تريد حذف هذا الإعلان نهائياً من شاشة العرض؟")) {
-            messages.splice(index, 1);
-            saveAndRenderMessages();
+            database.ref('center_messages').once('value').then((snapshot) => {
+                let messages = snapshot.val() || [];
+                messages.splice(index, 1);
+                database.ref('center_messages').set(messages);
+            });
         }
     }
 
-    // ==================== 2. إدارة حجز الملعب ====================
-    let bookings = JSON.parse(localStorage.getItem('stadium_bookings')) || [];
-
-    function saveAndRenderStadium() {
-        localStorage.setItem('stadium_bookings', JSON.stringify(bookings));
-        stadiumChannel.postMessage({ type: 'REFRESH_BOOKINGS', payload: bookings });
-
+    // ==================== 2. إدارة حجز الملعب عبر الإنترنت ====================
+    function renderStadium(bookingsList) {
         const tbody = document.getElementById("dashStadiumTableBody");
         tbody.innerHTML = "";
 
-        if (bookings.length === 0) {
+        if (!bookingsList || bookingsList.length === 0) {
             tbody.innerHTML = `<tr><td colspan="7" class="no-data">لا توجد حجوزات مسجلة للملعب حالياً.</td></tr>`;
             return;
         }
 
-        bookings.forEach((item, index) => {
+        bookingsList.forEach((item, index) => {
             tbody.innerHTML += `
                 <tr>
                     <td>${index + 1}</td>
@@ -772,40 +507,48 @@
         });
     }
 
+    database.ref('stadium_bookings').on('value', (snapshot) => {
+        const bookings = snapshot.val() || [];
+        renderStadium(bookings);
+    });
+
     document.getElementById("stadiumForm").addEventListener("submit", function(e) {
         e.preventDefault();
-        bookings.push({
-            name: document.getElementById("std_name").value,
-            date: document.getElementById("std_date").value,
-            time: document.getElementById("std_time").value,
-            period: document.getElementById("std_period").value,
-            price: document.getElementById("std_price").value
+        database.ref('stadium_bookings').once('value').then((snapshot) => {
+            let bookings = snapshot.val() || [];
+            bookings.push({
+                name: document.getElementById("std_name").value,
+                date: document.getElementById("std_date").value,
+                time: document.getElementById("std_time").value,
+                period: document.getElementById("std_period").value,
+                price: document.getElementById("std_price").value
+            });
+            database.ref('stadium_bookings').set(bookings);
         });
-        saveAndRenderStadium();
         this.reset();
     });
 
     window.deleteStadiumItem = function(index) {
         if(confirm("هل تريد إلغاء حجز هذا الملعب وحذفه من الشاشة؟")) {
-            bookings.splice(index, 1);
-            saveAndRenderStadium();
+            database.ref('stadium_bookings').once('value').then((snapshot) => {
+                let bookings = snapshot.val() || [];
+                bookings.splice(index, 1);
+                database.ref('stadium_bookings').set(bookings);
+            });
         }
     }
 
-    // ==================== 3. إدارة الأنشطة الشهـرية ====================
-    let activities = JSON.parse(localStorage.getItem('my_activities')) || [];
-
-    function saveAndRenderActivities() {
-        localStorage.setItem('my_activities', JSON.stringify(activities));
+    // ==================== 3. إدارة الأنشطة الشهـرية عبر الإنترنت ====================
+    function renderActivities(activitiesList) {
         const tbody = document.getElementById("dashActivitiesTableBody");
         tbody.innerHTML = "";
         
-        if (activities.length === 0) {
+        if (!activitiesList || activitiesList.length === 0) {
             tbody.innerHTML = `<tr><td colspan="7" class="no-data">لا توجد أنشطة شهرية مسجلة حالياً.</td></tr>`;
             return;
         }
 
-        activities.forEach((item, index) => {
+        activitiesList.forEach((item, index) => {
             tbody.innerHTML += `
                 <tr>
                     <td>${index + 1}</td>
@@ -820,80 +563,85 @@
         });
     }
 
+    database.ref('my_activities').on('value', (snapshot) => {
+        const activities = snapshot.val() || [];
+        renderActivities(activities);
+    });
+
     document.getElementById("dashForm").addEventListener("submit", function(e) {
         e.preventDefault();
-        activities.push({
-            name: document.getElementById("act_name").value,
-            field: document.getElementById("act_field").value,
-            count: document.getElementById("act_count").value,
-            age: document.getElementById("act_age").value,
-            date: document.getElementById("act_date").value
+        database.ref('my_activities').once('value').then((snapshot) => {
+            let activities = snapshot.val() || [];
+            activities.push({
+                name: document.getElementById("act_name").value,
+                field: document.getElementById("act_field").value,
+                count: document.getElementById("act_count").value,
+                age: document.getElementById("act_age").value,
+                date: document.getElementById("act_date").value
+            });
+            database.ref('my_activities').set(activities);
         });
-        saveAndRenderActivities();
         this.reset();
     });
 
     window.deleteActivityItem = function(index) {
         if(confirm("هل تريد حذف هذا النشاط؟")) {
-            activities.splice(index, 1);
-            saveAndRenderActivities();
+            database.ref('my_activities').once('value').then((snapshot) => {
+                let activities = snapshot.val() || [];
+                activities.splice(index, 1);
+                database.ref('my_activities').set(activities);
+            });
         }
     }
 
-    // ==================== 4. التحكم والمستخدمين ====================
+    // ==================== 4. التحكم والمستخدمين عبر الإنترنت ====================
     function setCenterStatus(isOpen) {
-        localStorage.setItem("centerStatus", isOpen ? "open" : "closed");
-        alert(isOpen ? "تم إرسال إشارة: فتح المركز العام 🟢" : "تم إرسال إشارة: غلق المركز العام 🔴");
+        database.ref('status/centerStatus').set(isOpen ? "open" : "closed").then(() => {
+            alert(isOpen ? "تم إرسال إشارة للإنترنت: فتح المركز العام 🟢" : "تم إرسال إشارة للإنترنت: غلق المركز العام 🔴");
+        });
     }
 
     function setPlaystationStatus(isAvailable) {
-        localStorage.setItem("playstationStatus", isAvailable ? "available" : "unavailable");
-        alert(isAvailable ? "تم إرسال إشارة: فتح غرفة البلايستيشن 🎮" : "تم إرسال إشارة: غلق غرفة البلايستيشن 🚫");
+        database.ref('status/playstationStatus').set(isAvailable ? "available" : "unavailable").then(() => {
+            alert(isAvailable ? "تم إرسال إشارة للإنترنت: فتح غرفة البلايستيشن 🎮" : "تم إرسال إشارة للإنترنت: غلق غرفة البلايستيشن 🚫");
+        });
     }
 
-    function loadUsers() {
+    function renderUsers(usersList) {
         const tableBody = document.getElementById('usersTableBody');
-        const usersList = JSON.parse(localStorage.getItem('allUsers')) || [];
+        let tbodyData = [];
 
-        if (usersList.length === 0) {
+        if (!usersList || Object.keys(usersList).length === 0) {
             tableBody.innerHTML = `<tr><td colspan="6" class="no-data">لا توجد بيانات مستخدمين مسجلة حتى الآن.</td></tr>`;
             return;
         }
 
-        tableBody.innerHTML = usersList.map(user => `
-            <tr>
-                <td style="font-weight:600">${user.username}</td>
-                <td>${user.address}</td>
-                <td>${user.birthdate}</td>
-                <td>${user.email}</td>
-                <td>${user.loginTime ? user.loginTime : "غير متوفر"}</td>
-                <td><button class="btn-delete" onclick="deleteUser(${user.id})">حذف الحساب</button></td>
-            </tr>
-        `).join('');
+        Object.keys(usersList).forEach(key => {
+            let user = usersList[key];
+            tbodyData.push(`
+                <tr>
+                    <td style="font-weight:600">${user.username}</td>
+                    <td>${user.address}</td>
+                    <td>${user.birthdate}</td>
+                    <td>${user.email}</td>
+                    <td>${user.loginTime ? user.loginTime : "غير متوفر"}</td>
+                    <td><button class="btn-delete" onclick="deleteUser('${key}')">حذف الحساب</button></td>
+                </tr>
+            `);
+        });
+        tableBody.innerHTML = tbodyData.join('');
     }
 
-    window.deleteUser = function(userId) {
-        if(confirm("هل أنت متأكد من حذف هذا المستخدم نهائياً؟")) {
-            let usersList = JSON.parse(localStorage.getItem('allUsers')) || [];
-            usersList = usersList.filter(user => user.id !== userId);
-            localStorage.setItem('allUsers', JSON.stringify(usersList));
-            loadUsers();
-        }
-    }
-
-    // التشغيل التلقائي عند التحميل
-    window.onload = function() {
-        saveAndRenderMessages();
-        saveAndRenderStadium();
-        saveAndRenderActivities();
-        loadUsers();
-    };
-
-    window.addEventListener("storage", function(e) {
-        if (e.key === "allUsers") {
-            loadUsers();
-        }
+    database.ref('allUsers').on('value', (snapshot) => {
+        const users = snapshot.val();
+        renderUsers(users);
     });
+
+    window.deleteUser = function(userKey) {
+        if(confirm("هل أنت متأكد من حذف هذا المستخدم نهائياً؟")) {
+            database.ref('allUsers/' + userKey).remove();
+        }
+    }
 </script>
 </body>
 </html>
